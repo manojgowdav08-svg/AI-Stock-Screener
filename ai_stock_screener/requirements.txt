@@ -1,0 +1,13 @@
+flask
+flask-mail
+pandas
+numpy
+matplotlib
+scipy
+yfinance
+cohere
+scikit-learn
+plotly
+pymongo
+statsmodels
+nltk

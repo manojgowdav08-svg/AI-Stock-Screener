@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio Optimizer | AI Stock Screener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/portfolio.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-svg">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="0,85 15,48 35,97 55,40 75,85 99,55"
+                fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.29">
+                <animate attributeName="points" dur="9s" repeatCount="indefinite"
+                    values="0,85 15,48 35,97 55,40 75,85 99,55; 0,60 25,100 40,60 60,30 85,98 100,75; 0,85 15,48 35,97 55,40 75,85 99,55"/>
+            </polyline>
+        </svg>
+    </div>
+    <main class="portfolio-main">
+        <header>
+            <img src="/static/images/icons/portfolio.png" alt="Portfolio Icon" class="portfolio-icon">
+            <h1>Portfolio Optimizer</h1>
+            <p>Get the optimal allocation, expected returns & efficient frontier.</p>
+        </header>
+        <!-- Portfolio Theory Concepts -->
+        <div class="portfolio-explanation">
+            <h2>How This Works</h2>
+            <ul>
+                <li><b>Expected Return:</b> Estimated annual average return based on past performance.</li>
+                <li><b>Volatility:</b> Standard deviation of annual returns (your portfolio's risk).</li>
+                <li><b>Sharpe Ratio:</b> Risk-adjusted return, using your selected risk-free rate.</li>
+                <li><b>Efficient Frontier:</b> The set of optimal portfolios offering highest return for each risk level.</li>
+                <li><b>Diversification:</b> Combining uncorrelated assets can lower risk.</li>
+            </ul>
+        </div>
+        <form class="portfolio-form" method="post">
+            <input type="text" name="tickers" placeholder="Tickers (e.g. AAPL MSFT TSLA ...)" required>
+            <input type="number" name="risk_free_rate" step="0.01" min="0" max="8" placeholder="Risk-free rate (%) [default 2.0]">
+            <button type="submit">Optimize</button>
+        </form>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        {% if result %}
+        <section class="portfolio-results">
+            <div class="portfolio-summary">
+                <b>Expected Return:</b> {{ result.expected_return }}% &nbsp; | &nbsp;
+                <b>Volatility:</b> {{ result.expected_volatility }}% &nbsp; | &nbsp;
+                <b>Sharpe Ratio:</b> {{ result.sharpe_ratio }}  <br>
+                <span style="font-size:.99em;color:#6875ab">(* at risk-free rate {{ result.rf }}%)</span>
+            </div>
+            <div style="max-width:320px;margin:0 auto 16px;">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="allocation-table">
+                <h3>Optimal Allocation:</h3>
+                <table>
+                    <thead>
+                        <tr><th>Ticker</th><th>Weight (%)</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for t, w in allocations %}
+                        <tr><td>{{ t }}</td><td>{{ w }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="asset-stats">
+                <h3>Asset Statistics</h3>
+                <table>
+                    <thead>
+                        <tr><th>Ticker</th><th>Ann. Return (%)</th><th>Ann. Volatility (%)</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for t, ret, vol in asset_stats %}
+                        <tr><td>{{ t }}</td><td>{{ ret }}</td><td>{{ vol }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="corr-matrix">
+                <h3>Correlation Matrix</h3>
+                <table>
+                    <thead>
+                        <tr><th></th>{% for t in tickers %}<th>{{ t }}</th>{% endfor %}</tr>
+                    </thead>
+                    <tbody>
+                        {% for t1 in tickers %}
+                        <tr>
+                            <td>{{ t1 }}</td>
+                            {% for t2 in tickers %}
+                            <td>{{ corr_matrix[t1][t2] }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="chart-container">
+                {% if chart_base64 %}
+                <img src="data:image/png;base64,{{ chart_base64 }}" alt="Efficient Frontier Chart" />
+                {% endif %}
+            </div>
+            <!-- Download CSV Button -->
+            <form method="post" action="{{ url_for('download_portfolio_report') }}">
+                <input type="hidden" name="tickers" value="{{ allocations|map(attribute=0)|join(',') }}">
+                <input type="hidden" name="weights" value="{{ allocations|map(attribute=1)|join(',') }}">
+                <button type="submit" class="report-button">Download CSV Report</button>
+            </form>
+        </section>
+        <!-- Pie Chart Script -->
+        <script>
+        const pieData = {
+            labels: {{ allocations|map(attribute=0)|list|tojson }},
+            datasets: [{
+                data: {{ allocations|map(attribute=1)|list|tojson }},
+                backgroundColor: ["#2563eb","#60a5fa","#38bdf8","#1d4ed8","#818cf8","#a5b4fc","#bae6fd"]
+            }]
+        };
+        new Chart(document.getElementById('pieChart'), {
+            type: 'pie', data: pieData,
+            options: {plugins: {legend: {position: 'bottom'}}}
+        });
+        </script>
+        {% endif %}
+    </main>
+</body>
+</html>

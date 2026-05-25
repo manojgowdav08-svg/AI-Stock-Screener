@@ -1,0 +1,130 @@
+html, body {
+    margin: 0; padding: 0;
+    height: 100%; width: 100vw;
+    background: #f7fbfd;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.dashboard-bg-svg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0;
+    opacity: 0.6;
+    pointer-events: none;
+}
+.dashboard-bg-svg svg {
+    width: 100vw; height: 100vh; display: block;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin: 30px 0 16px 0;
+    position: relative;
+    z-index: 1;
+}
+.dashboard-logo {
+    width: 54px; height: 54px;
+    display: block; margin: 0 auto 12px auto;
+    animation: floatLogo 4.3s infinite alternate;
+}
+@keyframes floatLogo {
+    from { transform: translateY(0);}
+    to   { transform: translateY(-12px);}
+}
+
+.dashboard-header h1 {
+    margin: 0; font-size: 2rem; font-weight: bold;
+    background: linear-gradient(90deg, #7dc0f7 60%, #44dac7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1.2px;
+    animation: fadeInDown 1s;
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px);}
+    to { opacity: 1; transform: translateY(0); }
+}
+.dashboard-subtitle {
+    color: #67a1de; margin-top: 8px;
+    font-size: 1.12rem;
+    letter-spacing: .3px;
+    font-weight: 500;
+    animation: fadeTag .7s .5s both;
+}
+@keyframes fadeTag {
+    from { opacity: 0;}
+    to { opacity: 1;}
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px,1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 95vw;
+    margin-top: 32px;
+    justify-items: center;
+    z-index: 2;
+    padding-bottom: 60px;
+}
+.feature-panel {
+    background: var(--panelColor, #f1fbfc);
+    border-radius: 28px;
+    padding: 36px 18px 30px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 170px;
+    width: 97%;
+    box-shadow: 0 2px 25px #dbeefa20;
+    transition: transform 0.19s cubic-bezier(.6,.4,.5,1.7), box-shadow .21s, background .16s;
+    text-decoration: none;
+    color: #283357;
+    animation: appearPanel .9s cubic-bezier(.52,2,.55,1.04) backwards;
+    opacity: 0.94;
+    cursor: pointer;
+    position: relative;
+}
+.feature-panel:hover {
+    transform: scale(1.045) translateY(-8px);
+    box-shadow: 0 12px 32px #b8e2f922, 0 1.5px 24px #7dc0f748;
+    z-index: 4;
+    opacity: 1;
+    background: #fff;
+}
+@keyframes appearPanel {
+    from { opacity: 0; transform: scale(0.96) translateY(35px);}
+    to { opacity: 0.94; transform: scale(1) translateY(0);}
+}
+.panel-icon {
+    width: 46px; height: 46px;
+    margin-bottom: 13px;
+    filter: drop-shadow(0 1.5px 7px #bfdafa60);
+    transition: filter .22s, transform .18s;
+}
+.feature-panel:hover .panel-icon {
+    filter: drop-shadow(0 7px 25px #9eeefd76);
+    transform: scale(1.18) rotate(-8deg);
+}
+.feature-panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: #29344e;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+.feature-panel p {
+    font-size: 1rem;
+    color: #5c6999;
+    margin: 0;
+}
+@media (max-width: 750px){
+    .dashboard-header h1 { font-size: 1.36rem;}
+    .feature-panel {padding: 20px 2vw; min-height: 140px;}
+    .dashboard-grid {gap: 15px;}
+    .panel-icon {width: 28px; height:28px;}
+}

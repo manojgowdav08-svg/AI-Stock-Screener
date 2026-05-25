@@ -1,0 +1,149 @@
+html, body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #f3fbff;
+    color: #22475c;
+    overflow-x: hidden;
+}
+
+.background-svg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+}
+.background-svg svg { 
+    width: 100vw; height: 100vh; 
+}
+
+.sentiment-main {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 1;
+    position: relative;
+    text-align: center;
+    animation: appear 1.2s both;
+    padding-top: 38px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(55px);}
+    to   { opacity: 1; transform: translateY(0);}
+}
+
+header .sentiment-icon {
+    width: 48px; height: 48px; margin-bottom: 14px;
+    animation: iconFloat 3.5s infinite alternate;
+}
+@keyframes iconFloat {
+    from { transform: translateY(0);}
+    to   { transform: translateY(-10px);}
+}
+
+h1 {
+    font-size: 1.8rem; font-weight: 700;
+    background: linear-gradient(90deg,#49c7b3 60%,#89c9fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 auto 8px auto;
+}
+header p {
+    color: #4ca3ce; font-size: 1.12rem; margin-bottom: 33px;
+}
+
+.sentiment-form {
+    margin-bottom: 35px;
+    display: flex; justify-content: center; gap: 22px; align-items: center;
+}
+.sentiment-form input {
+    padding: 16px 22px; border-radius: 18px; border: 1.7px solid #e7f8fe;
+    font-size: 1.06rem; background: #fff; color: #22475c;
+    box-shadow: 0 2px 10px #def7fc50;
+    outline: none; transition: border .16s, box-shadow .18s;
+    width: 240px; max-width: 50vw;
+}
+.sentiment-form input:focus {
+    border: 1.7px solid #81b7fa;
+    box-shadow: 0 7px 16px #b5f6ff37;
+}
+.sentiment-form button {
+    background: linear-gradient(90deg,#81b7fa,#6ff1d5 100%);
+    color: #2166a5; border: none; border-radius: 18px;
+    font-size: 1.09rem; font-weight: 600;
+    padding: 14px 36px; cursor: pointer;
+    transition: background .17s, color .18s, transform .13s;
+    box-shadow: 0 2px 16px #b7eaff19;
+}
+.sentiment-form button:hover {
+    background: #81b7fa; color: #fff;
+    transform: scale(1.08);
+}
+
+.sentiment-result {
+    margin-top: 24px;
+    padding: 22px 26px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px #cfefff30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    animation: dropIn .7s both;
+}
+@keyframes dropIn {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+.sentiment-score {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.circle-anim {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(120deg,#77ddfb30 40%,#49c7b350 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 17px #beeefa44;
+    margin-bottom: 8px;
+    animation: pulse 2.5s infinite alternate;
+}
+@keyframes pulse {
+    from { box-shadow: 0 3px 17px #beeefa44;}
+    to   { box-shadow: 0 12px 48px #b1f0ffa1;}
+}
+.sent-val {
+    font-size: 2rem; font-weight: 700; color: #43a7d1;
+}
+.sent-label {
+    font-size: 1.18rem; font-weight: 600; color: #29a892; margin-bottom: 5px;
+    letter-spacing: .4px;
+}
+.sent-breakdown {
+    display: flex; gap: 24px; margin-bottom: 8px; justify-content: center;
+}
+.sent-pos { color: #36cb95; font-weight: 600;}
+.sent-neg { color: #ff5885; font-weight: 600;}
+.sent-neu { color: #7c8aa8; font-weight: 600;}
+.sent-news h3 { margin-top:18px; font-size:1.02rem; font-weight:700;}
+.sent-news ul { list-style: none; padding:0; margin:0;}
+.sent-news li { margin-bottom:4px; color: #486594; font-size:0.98rem;}
+.error {
+    color: #ff5885;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #ffeeee;
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin-top: 32px;
+    margin-bottom: 0;
+    border: 1px solid #ffc9d1;
+}
+@media (max-width:600px){
+    .sentiment-form input {max-width:80vw;}
+    .sentiment-form {flex-direction: column; gap: 10px;}
+    .sentiment-result {padding:8vw;}
+}

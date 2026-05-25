@@ -1,0 +1,76 @@
+html, body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    background: #fafdff;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #22475c;
+    overflow-x: hidden;
+}
+
+.background-svg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0;
+    pointer-events: none; opacity: 0.5;
+}
+.background-svg svg { width: 100vw; height: 100vh; }
+
+.trend-main {
+    min-height: 100vh; width: 100vw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 1; position: relative; text-align: center;
+    animation: appear 1.2s both; padding-top: 38px;
+}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(55px);}
+    to   { opacity: 1; transform: translateY(0);}
+}
+header .trend-icon {
+    width: 48px; height: 48px; margin-bottom: 14px; animation: iconFloat 3.5s infinite alternate;
+}
+@keyframes iconFloat { from { transform: translateY(0);} to { transform: translateY(-10px);} }
+h1 {
+    font-size: 1.8rem; font-weight: 700;
+    background: linear-gradient(90deg,#38a9fb 60%,#c7ffd3 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 auto 8px auto;
+}
+header p {
+    color: #60a5fa; font-size: 1.12rem; margin-bottom: 33px;
+}
+.trend-form {
+    margin-bottom: 35px; display: flex; justify-content: center; gap: 22px; align-items: center;
+}
+.trend-form input {
+    padding: 16px 22px; border-radius: 18px; border: 1.7px solid #e7f8fe; font-size: 1.06rem;
+    background: #fff; color: #22475c; box-shadow: 0 2px 10px #def7fc50;
+    outline: none; transition: border .16s, box-shadow .18s; width: 240px; max-width: 50vw;
+}
+.trend-form input:focus {
+    border: 1.7px solid #81b7fa; box-shadow: 0 7px 16px #b5f6ff37;
+}
+.trend-form button {
+    background: linear-gradient(90deg,#7dd3fc,#c7ffd3 100%);
+    color: #2166a5; border: none; border-radius: 18px; font-size: 1.09rem; font-weight: 600;
+    padding: 14px 36px; cursor: pointer; transition: background .17s, color .18s, transform .13s;
+    box-shadow: 0 2px 16px #b7eaff19;
+}
+.trend-form button:hover {
+    background: #7dd3fc; color: #fff; transform: scale(1.08);
+}
+.trend-results { margin-top: 24px; padding: 22px 24px; background: #fff; border-radius: 20px;
+    box-shadow: 0 8px 28px #cfefff30; display: flex; flex-direction: column; align-items: center; gap: 24px;
+    animation: dropIn .7s both; }
+@keyframes dropIn { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+.trend-summary {
+    font-size: 1.13rem; font-weight: 500; color: #2761d1; display: flex; gap: 70px; justify-content: center; margin-bottom: 8px; flex-wrap: wrap;
+}
+.forecast-value { color:#38a9fb; font-weight:700; }
+.chart-container {
+    width: 92vw; max-width: 525px; height:300px; margin-top:8px;
+}
+.error {
+    color: #ff5885; font-size: 1rem; font-weight: 600; background: #ffeeee; border-radius: 8px; padding: 4px 8px;
+    margin-top: 32px; margin-bottom: 0; border: 1px solid #ffc9d1;
+}
+@media (max-width:600px){
+    .trend-form input {max-width:80vw;}
+    .trend-form {flex-direction: column; gap: 10px;}
+    .chart-container {width:98vw;max-width:97vw;}
+}

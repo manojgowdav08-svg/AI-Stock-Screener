@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | AI Stock Screener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-bg-svg">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="0,80 20,60 40,90 60,40 80,70 100,45"
+                fill="none" stroke="#b9e5fc" stroke-width="1.2" opacity="0.5">
+                <animate attributeName="points" dur="8s" repeatCount="indefinite"
+                    values="0,80 20,60 40,90 60,40 80,70 100,45; 0,60 25,80 37,55 70,55 90,30 100,80; 0,80 20,60 40,90 60,40 80,70 100,45"/>
+            </polyline>
+        </svg>
+    </div>
+    <header class="dashboard-header">
+        <img src="/static/images/logo.png" alt="Logo" class="dashboard-logo">
+        <h1>Welcome, {{ username }}!</h1>
+        <p class="dashboard-subtitle">Manage, Analyze & Predict with AI Stock Screener</p>
+    </header>
+    <!-- Feature grid remains unchanged -->
+    <main class="dashboard-grid">
+        <a href="/sentiment-analysis" class="feature-panel anim-panel" style="--panelColor: #91e9ce;">
+            <img src="/static/images/icons/sentiment_analysis.png" alt="Sentiment" class="panel-icon">
+            <div>
+                <h2>Sentiment Analysis</h2>
+                <p>Analyze market news & social buzz</p>
+            </div>
+        </a>
+        <a href="/stock-trend-prediction" class="feature-panel anim-panel" style="--panelColor: #f7c6f7;">
+            <img src="/static/images/icons/stock_trend_prediction.png" alt="Trend" class="panel-icon">
+            <div>
+                <h2>Trend Prediction</h2>
+                <p>Forecast stock price movements</p>
+            </div>
+        </a>
+        <a href="/anomaly-detection" class="feature-panel anim-panel" style="--panelColor: #b3d7fd;">
+            <img src="/static/images/icons/anomaly_detection.png" alt="Anomaly" class="panel-icon">
+            <div>
+                <h2>Anomaly Detection</h2>
+                <p>Spot unusual market activity</p>
+            </div>
+        </a>
+        <a href="/alerts" class="feature-panel anim-panel" style="--panelColor: #ffe6ac;">
+            <img src="/static/images/icons/alerts.png" alt="Alerts" class="panel-icon">
+            <div>
+                <h2>Smart Alerts</h2>
+                <p>Get instant updates & notifications</p>
+            </div>
+        </a>
+        <a href="/portfolio" class="feature-panel anim-panel" style="--panelColor: #c4ffdc;">
+            <img src="/static/images/icons/portfolio.png" alt="Portfolio" class="panel-icon">
+            <div>
+                <h2>Portfolio Optimize</h2>
+                <p>Balance risk and maximize returns</p>
+            </div>
+        </a>
+        <a href="/chatbot" class="feature-panel anim-panel" style="--panelColor: #ddf3fd;">
+            <img src="/static/images/icons/chatbot.png" alt="Chatbot" class="panel-icon">
+            <div>
+                <h2>AI Chatbot</h2>
+                <p>Ask the AI anything about stocks</p>
+            </div>
+        </a>
+    </main>
+</body>
+</html>
+
+

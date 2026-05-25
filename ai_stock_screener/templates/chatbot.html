@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot | AI Stock Screener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/chatbot.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="background-svg">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="0,85 18,53 42,78 63,45 84,97 99,55"
+                fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.19">
+                <animate attributeName="points" dur="6s" repeatCount="indefinite"
+                    values="0,85 18,53 42,78 63,45 84,97 99,55; 0,55 20,88 60,60 85,42 100,74; 0,85 18,53 42,78 63,45 84,97 99,55"/>
+            </polyline>
+        </svg>
+    </div>
+    <main class="chatbot-main">
+        <header>
+            <img src="/static/images/icons/chatbot.png" alt="Chat Icon" class="chatbot-icon">
+            <h1>AI Chatbot</h1>
+            <p>Ask anything about stocks, finance, or investing.<br>
+        </header>
+        <section class="chatbox" id="chatbox">
+            <!-- Chat history loaded here -->
+        </section>
+        <div class="chat-form">
+            <input type="text" id="user_input" autocomplete="off" placeholder="Type your question..." />
+            <button id="send_btn">Send</button>
+        </div>
+    </main>
+    <!-- Client-side JS for chat -->
+    <script>
+    function renderHistory(history) {
+        const chatbox = document.getElementById('chatbox');
+        chatbox.innerHTML = '';
+        history.forEach(function(msg) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = msg.role === "user" ? "user-msg" : "bot-msg";
+            if (msg.role === "bot") {
+                // Format bot message (markdown support)
+                let html = marked.parse(msg.text);
+                messageDiv.innerHTML = html;
+            } else {
+                messageDiv.textContent = msg.text;
+            }
+            chatbox.appendChild(messageDiv);
+        });
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    // Initialize chat history if present
+    fetch('/chatbot')
+    .then(response => response.text())
+    .then(html => {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        let serverData = window.chatHistory || [];
+        if (typeof serverData === "object" && serverData.length !== undefined)
+            renderHistory(serverData);
+    });
+
+    document.getElementById('send_btn').onclick = function() {
+        sendMessage();
+    };
+    document.getElementById('user_input').onkeydown = function(e) {
+        if (e.key === 'Enter') sendMessage();
+    };
+
+    function sendMessage() {
+        const input = document.getElementById('user_input');
+        const msg = input.value.trim();
+        if (!msg) return;
+        input.value = "";
+        // Display user message immediately
+        let history = window.chatHistory || [];
+        history = history.concat({role:"user", text:msg});
+        renderHistory(history.concat([{role:"bot", text:"<em>Thinking&hellip;</em>"}]));
+        fetch("/ask", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message: msg})
+        }).then(res => res.json()).then((data) => {
+            window.chatHistory = data.history;
+            renderHistory(data.history);
+        });
+    }
+    </script>
+</body>
+</html>

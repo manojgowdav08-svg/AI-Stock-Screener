@@ -1,0 +1,126 @@
+html, body {
+    min-height: 100vh; margin: 0; padding: 0;
+    background: #f4faff;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: #214775;
+}
+
+.background-svg {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0; pointer-events: none;
+}
+.background-svg svg { width: 100vw; height: 100vh; }
+
+.anomaly-main {
+    min-height: 100vh; width: 100vw;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 1; position: relative;
+    text-align: center; padding-top: 34px;
+}
+
+header .anomaly-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 12px;
+    animation: iconFloat 3.1s infinite alternate;
+}
+@keyframes iconFloat {
+    from { transform: translateY(0);}
+    to { transform: translateY(-7px);}
+}
+h1 {
+    font-size: 1.8rem; font-weight: 700;
+    background: linear-gradient(90deg, #60a5fa 60%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 auto 7px auto;
+}
+header p {
+    color: #60a5fa;
+    font-size: 1.13rem;
+    margin-bottom: 28px;
+}
+
+.anomaly-form {
+    margin-bottom: 32px;
+    display: flex; justify-content: center; gap: 22px;
+    align-items: center;
+}
+.anomaly-form input {
+    padding: 13px 21px;
+    border-radius: 17px;
+    border: 1.2px solid #cfe2fc;
+    font-size: 1.07rem;
+    background: #f0f7ff;
+    color: #2563eb;
+    outline: none;
+}
+.anomaly-form input:focus {
+    border: 1.3px solid #60a5fa;
+    background: #e0ecff;
+}
+.anomaly-form button {
+    background: linear-gradient(90deg, #60a5fa, #2563eb 100%);
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    padding: 12px 32px;
+    cursor: pointer;
+    transition: background .15s, color .18s, transform .13s;
+    box-shadow: 0 4px 19px rgba(96,165,250,0.08);
+}
+.anomaly-form button:hover {
+    background: #2563eb;
+    color: #fff;
+    transform: scale(1.04);
+}
+
+.anomaly-results {
+    background: #f0f7ff;
+    border-radius: 17px;
+    margin-top: 18px; margin-bottom: 14px;
+    box-shadow: 0 4px 19px #60a5fa33;
+    padding: 22px 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 17px;
+}
+.anomaly-summary {
+    font-size: 1.11rem;
+    color: #2563eb;
+    font-weight: 570;
+}
+.anomaly-list {
+    list-style: none; padding: 0; margin: 10px 0;
+}
+.anomaly-list li {
+    color: #1d4ed8;
+    background: #e7f1ff;
+    border-radius: 7px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 1.03rem;
+    display: inline-block;
+    padding: 5px 14px;
+}
+
+.chart-container {
+    width: 92vw; max-width: 515px; height: 260px; margin-top: 8px;
+}
+
+.error {
+    color: #ef4444;
+    font-size: 1rem;
+    background: #fff1f0;
+    border-radius: 8px;
+    padding: 4px 8px;
+    border: 1px solid #60a5fa;
+    max-width: 410px;
+    margin: 18px auto 0;
+}
+
+@media (max-width:600px){
+    .chart-container { width:96vw; max-width:98vw;}
+    .anomaly-results {padding: 2vw;}
+}

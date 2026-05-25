@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anomaly Detection | AI Stock Screener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/anomaly_detection.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Animated Blue Background SVG -->
+    <div class="background-svg">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="0,60 20,35 50,85 100,50"
+                fill="none" stroke="#60a5fa" stroke-width="1.3" opacity="0.35">
+                <animate attributeName="points" dur="8s" repeatCount="indefinite"
+                    values="0,60 20,35 50,85 100,50; 0,40 50,70 70,30 100,75; 0,60 20,35 50,85 100,50"/>
+            </polyline>
+        </svg>
+    </div>
+    <main class="anomaly-main">
+        <header>
+            <img src="/static/images/icons/anomaly_detection.png" alt="Anomaly Icon" class="anomaly-icon">
+            <h1>Anomaly Detection</h1>
+            <p>Spot unusual price spikes or dips (Z-score &gt; 2.0)</p>
+        </header>
+        <!-- Ticker input form -->
+        <form class="anomaly-form" method="post">
+            <input type="text" name="ticker" placeholder="Enter Stock Ticker (e.g. TSLA)" required>
+            <button type="submit">Detect</button>
+        </form>
+        {% if result %}
+        <section class="anomaly-results">
+            <div class="anomaly-summary">
+                <b>{{ result.ticker }}</b><br>
+                <span>{{ result.count }} anomaly{{ 'ies' if result.count != 1 else 'y' }} found in last 180 days.</span>
+            </div>
+            {% if result.anomaly_points %}
+            <ul class="anomaly-list">
+                {% for d, p in result.anomaly_points %}
+                <li><span>{{ d }}</span>: <b>${{ p }}</b></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            <div class="chart-container">
+                <canvas id="anomalyChart"></canvas>
+            </div>
+        </section>
+        {% endif %}
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    </main>
+    <!-- ChartJS script for price/anomaly visualization -->
+    {% if chart_data %}
+    <script>
+        // Prepare Chart.js data: blue for normal, red for anomalies
+        const ctx = document.getElementById('anomalyChart').getContext('2d');
+        const labels = {{ chart_data['labels']|tojson }};
+        const prices = {{ chart_data['prices']|tojson }};
+        const anomalyFlags = {{ chart_data['anomaly_flags']|tojson }};
+        const anomalyData = prices.map((v, i) => anomalyFlags[i] === "yes" ? v : null);
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Closing Price",
+                        data: prices,
+                        borderColor: "#60a5fa",
+                        backgroundColor: "rgba(96,165,250,0.13)",
+                        pointRadius: 3,
+                        borderWidth: 2,
+                        tension: 0.16
+                    },
+                    {
+                        label: "Anomaly",
+                        data: anomalyData,
+                        borderColor: "rgba(0,0,0,0)",
+                        backgroundColor: "#2563eb",
+                        pointRadius: 7,
+                        type: 'line',
+                        borderWidth: 0,
+                        showLine: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: {display: false}},
+                scales: {
+                    x: { display: false }
+                }
+            }
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

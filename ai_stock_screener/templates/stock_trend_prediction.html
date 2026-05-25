@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Trend Prediction | AI Stock Screener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/stock_trend_prediction.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-svg">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="0,70 24,50 48,80 75,45 100,80"
+                fill="none" stroke="#7dd3fc" stroke-width="1.4" opacity="0.5">
+                <animate attributeName="points" dur="7s" repeatCount="indefinite"
+                    values="0,70 24,50 48,80 75,45 100,80; 0,60 34,80 55,60 87,25 100,70; 0,70 24,50 48,80 75,45 100,80"/>
+            </polyline>
+        </svg>
+    </div>
+    <main class="trend-main">
+        <header>
+            <img src="/static/images/icons/stock_trend_prediction.png" alt="Trend Icon" class="trend-icon">
+            <h1>Stock Trend Prediction</h1>
+            <p>See the price movement forecast for your stock!</p>
+        </header>
+        <form class="trend-form" method="post">
+            <input type="text" name="ticker" placeholder="Enter Stock Ticker (e.g. MSFT)" required>
+            <button type="submit">Predict</button>
+        </form>
+        {% if result %}
+        <section class="trend-results">
+            <div class="trend-summary">
+                <span>
+                    <strong>{{ result.ticker }}</strong> <br>
+                    Latest Price: <b>${{ result.last_price }}</b>
+                </span>
+                <span>
+                    7-Day Forecast:<br>
+                    {% for p in result.future_prices %}
+                        <span class="forecast-value">${{ p }}</span>{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </span>
+            </div>
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </section>
+        {% endif %}
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    </main>
+    {% if chart_data %}
+    <script>
+      const ctx = document.getElementById('trendChart').getContext('2d');
+      const data = {
+        labels: {{ chart_data['labels']|tojson }},
+        datasets: [
+          {
+            label: "Actual & Predicted Price",
+            data: {{ chart_data['prices']|tojson }},
+            fill: false,
+            borderColor: "#60a5fa",
+            backgroundColor: "#7dd3fc",
+            tension: 0.17,
+            borderWidth: 3,
+            pointRadius: 2.5
+          }
+        ]
+      };
+      const config = {
+        type: 'line',
+        data: data,
+        options: {
+          responsive: true,
+          plugins: {
+              legend: { display: false }
+          }
+        }
+      };
+      new Chart(ctx, config);
+    </script>
+    {% endif %}
+</body>
+</html>

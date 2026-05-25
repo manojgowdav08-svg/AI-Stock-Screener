@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentiment Analysis | AI Stock Screener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/sentiment_analysis.css">
+</head>
+<body>
+    <div class="background-svg">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="0,70 12,60 28,80 46,50 64,90 82,40 100,68"
+                fill="none" stroke="#9fe4ff" stroke-width="1.4" opacity="0.5">
+                <animate attributeName="points" dur="7s" repeatCount="indefinite"
+                    values="0,70 12,60 28,80 46,50 64,90 82,40 100,68; 0,60 22,79 30,68 56,25 83,90 100,40; 0,70 12,60 28,80 46,50 64,90 82,40 100,68"/>
+            </polyline>
+        </svg>
+    </div>
+    <main class="sentiment-main">
+        <header>
+            <img src="/static/images/icons/sentiment_analysis.png" alt="Sentiment Icon" class="sentiment-icon">
+            <h1>Stock Sentiment Analysis</h1>
+            <p>How does the market feel about your stock?</p>
+        </header>
+        <form class="sentiment-form" method="post">
+            <input type="text" name="ticker" placeholder="Enter Stock Ticker (e.g. AAPL)" required>
+            <button type="submit">Analyze</button>
+        </form>
+        {% if result %}
+        <section class="sentiment-result">
+            <div class="sentiment-score">
+                <div class="circle-anim">
+                    <span class="sent-val">{{ result['compound'] }}</span>
+                </div>
+                <div class="sent-label">
+                    {{ result['label'] }}
+                </div>
+            </div>
+            <div class="sent-breakdown">
+                <span class="sent-pos">Positive: {{ result['pos'] }}</span>
+                <span class="sent-neg">Negative: {{ result['neg'] }}</span>
+                <span class="sent-neu">Neutral: {{ result['neu'] }}</span>
+            </div>
+            <div class="sent-news">
+                <h3>Sample News Headlines:</h3>
+                <ul>
+                {% for headline in result['headlines'] %}
+                    <li>{{ headline }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    </main>
+</body>
+</html>

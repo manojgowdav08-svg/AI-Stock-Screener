@@ -1,0 +1,19 @@
+html, body {
+    margin: 0; padding: 0; background: #f4faff;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #19476b;
+}
+.background-svg { position: fixed; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;}
+.background-svg svg { width: 100vw; height: 100vh; }
+.alerts-main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 1; text-align: center; }
+header .alerts-icon { width: 45px; height: 45px; margin-bottom: 13px; animation: iconFloat 3.1s infinite alternate;}
+@keyframes iconFloat { from { transform: translateY(0);} to { transform: translateY(-7px);}}
+h1 { font-size: 1.74rem; font-weight: 700; background: linear-gradient(90deg, #3b82f6 60%, #2563eb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 auto 7px auto;}
+header p { color: #2563eb; font-size: 1.13rem; margin-bottom: 28px;}
+.alerts-form { margin-bottom: 28px; display: flex; justify-content: center; gap: 18px; align-items: center;}
+.alerts-form input { padding: 13px 21px; border-radius: 18px; border: 1.4px solid #cfe2fc; font-size: 1.07rem; background: #f0f7ff; color: #19476b;}
+.alerts-form input:focus { border: 1.5px solid #3b82f6; background: #e0ecff;}
+.alerts-form button { background: linear-gradient(90deg, #3b82f6, #2563eb 100%); color: #fff; border: none; border-radius: 18px; font-size: 1.07rem; font-weight: 600; padding: 12px 32px; cursor: pointer; transition: background .15s, color .16s, transform .12s;}
+.alerts-form button:hover { background: #2563eb; color: #fff; transform: scale(1.04);}
+.alerts-results { background: #f0f7ff; border-radius: 16px; margin: 10px auto; padding: 14px 20px; color: #2563eb; font-size: 1.13rem; font-weight: 560;}
+.alert-status { color: #0e624d; font-size: 1.1rem; background: #e3f9f7; border-radius: 7px; padding: 7px 16px; margin: 10px auto;}
+.error { color: #ef4444; font-size: 1rem; background: #fff1f0; border-radius: 8px; padding: 4px 8px; border: 1px solid #3b82f6; max-width: 420px; margin:14px auto 0;}

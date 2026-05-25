@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Alerts | AI Stock Screener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/alerts.css">
+</head>
+<body>
+    <div class="background-svg">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="0,80 20,35 60,70 100,45"
+                fill="none" stroke="#3b82f6" stroke-width="1.3" opacity="0.36">
+                <animate attributeName="points" dur="7s" repeatCount="indefinite"
+                    values="0,80 20,35 60,70 100,45; 0,40 70,80 80,25 100,75; 0,80 20,35 60,70 100,45"/>
+            </polyline>
+        </svg>
+    </div>
+    <main class="alerts-main">
+        <header>
+            <img src="/static/images/icons/alerts.png" alt="Alerts Icon" class="alerts-icon">
+            <h1>Smart Alerts</h1>
+            <p>Get email notification for important price changes!</p>
+        </header>
+        <form class="alerts-form" method="post">
+    <input type="text" name="ticker" placeholder="Stock Ticker (e.g. TSLA)" required>
+    <input type="number" name="threshold" step="0.01" placeholder="Price Alert Threshold (e.g. 220.00)" required>
+    <button type="submit">Check & Alert</button>
+</form>
+
+        {% if result %}
+        <section class="alerts-results">
+            <div class="alerts-summary">
+                Checked <b>{{ result.ticker }}</b>: ${{ result.last_price }}<br>
+                Alert threshold: ${{ result.threshold }}
+            </div>
+        </section>
+        {% endif %}
+        {% if alert_status %}<div class="alert-status">{{ alert_status }}</div>{% endif %}
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    </main>
+</body>
+</html>

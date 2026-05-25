@@ -1,0 +1,38 @@
+html, body { min-height: 100vh; margin: 0; padding: 0; box-sizing: border-box;
+    background: #f5faff; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #133e75;}
+.background-svg {position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;}
+.background-svg svg { width: 100vw; height: 100vh;}
+.portfolio-main {min-height: 100vh; width: 100vw; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; z-index: 1; position: relative; text-align: center; padding-top: 20px;}
+header .portfolio-icon {width: 54px; height: 54px; margin-bottom: 11px; animation: iconFloat 3.1s infinite alternate;}
+@keyframes iconFloat {from { transform: translateY(0);} to { transform: translateY(-9px);}}
+h1 {font-size: 2rem; font-weight: 700; background: linear-gradient(90deg, #2563eb 60%, #60a5fa 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 auto 7px auto;}
+header p { color: #2563eb; font-size: 1.13rem; margin-bottom: 26px;}
+.portfolio-explanation { background:#e6f0fe; color:#214775; border-radius:14px; max-width:600px; margin:12px auto; padding:14px 18px 9px 18px; text-align:left;}
+.portfolio-explanation h2 { font-size:1.20rem; font-weight:700; margin:0 0 4px 0;}
+.portfolio-explanation ul { padding-left:16px; }
+.portfolio-explanation li { padding-bottom:2px; }
+.portfolio-form { margin-bottom: 22px; display: flex; justify-content: center; gap: 14px; align-items: center; flex-wrap: wrap;}
+.portfolio-form input { padding: 12px 21px; border-radius: 15px; border: 1.3px solid #cfe2fc; font-size: 1.00rem; background: #f0f7ff; color: #2563eb;}
+.portfolio-form input:focus { border: 1.4px solid #2563eb; background: #e0ecff;}
+.portfolio-form button { background: linear-gradient(90deg, #2563eb, #60a5fa 100%); color: #fff; border: none; border-radius: 15px; font-size: 1.01rem; font-weight: 600; padding: 11px 29px; cursor: pointer; transition: background .15s, color .13s, transform .13s;}
+.portfolio-form button:hover { background: #60a5fa; color: #2563eb;}
+.error { color: #ef4444; font-size: 1rem; background: #fff1f0; border-radius: 8px; padding: 4px 8px; border: 1.5px solid #2563eb; max-width: 440px; margin:14px auto 0;}
+.portfolio-results { background: #f0f7ff; border-radius: 15px; margin-top: 16px; margin-bottom: 12px; box-shadow: 0 6px 25px #2563eb0c; padding: 19px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px;}
+.portfolio-summary { font-size: 1.13rem; font-weight: 540; color: #2563eb; margin-bottom: 8px;}
+.allocation-table { margin-bottom: 5px;}
+.allocation-table table { width: 230px; margin: 0 auto; border-collapse: collapse;}
+.allocation-table th, .allocation-table td { padding: 6px 0; border-bottom: 1px solid #d5e3f9;}
+.allocation-table th { background: #2563eb; color: #fff;}
+.allocation-table td { color: #19476b; font-weight: 500;}
+.asset-stats table, .corr-matrix table { width:100%; border-collapse: collapse; margin: 0 0 10px 0;}
+.asset-stats th, .corr-matrix th, .asset-stats td, .corr-matrix td { padding: 5px 6px; border: 1px solid #e3eaf7; text-align:center;}
+.asset-stats th, .corr-matrix th { background: #e1eaff; color:#0a326d;}
+.asset-stats tbody tr:nth-child(even), .corr-matrix tbody tr:nth-child(even){ background: #f5faff;}
+.chart-container { width: 92vw; max-width: 455px; margin: 0 auto;}
+.chart-container img { max-width: 98%; border-radius: 12px; box-shadow: 0 5px 15px #2563eb20;}
+.report-button { margin: 0 auto; background: linear-gradient(90deg,#2563eb,#60a5fa 100%); color: #fff; border: none; border-radius: 12px; font-size: 0.97rem; padding: 9px 23px;
+    cursor: pointer; transition: background .15s, color .11s, transform .11s; }
+.report-button:hover { background: #60a5fa; color: #2563eb;}
+@media (max-width:600px){ .chart-container { width:99vw;max-width:98vw;} .portfolio-results{padding:2vw;} }
